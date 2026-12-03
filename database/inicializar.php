@@ -12,7 +12,7 @@ if (PHP_SAPI !== 'cli') {
     exit('Este script solo puede ejecutarse desde la línea de comandos.');
 }
 
-require dirname(__DIR__) . '/app/core/bootstrap.php';
+require_once dirname(__DIR__) . '/app/core/bootstrap.php';
 
 $pdo = Database::conexion();
 

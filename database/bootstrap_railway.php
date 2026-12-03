@@ -13,7 +13,7 @@ if (PHP_SAPI !== 'cli') {
     exit('Solo ejecutable por CLI.');
 }
 
-require dirname(__DIR__) . '/app/core/bootstrap.php';
+require_once dirname(__DIR__) . '/app/core/bootstrap.php';
 
 $pdo = null;
 $ultimoError = '';
