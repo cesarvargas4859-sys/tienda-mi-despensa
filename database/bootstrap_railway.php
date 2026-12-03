@@ -33,24 +33,28 @@ if ($pdo === null) {
     exit(0); // Permitir que Apache arranque para diagnóstico si faltan variables MYSQL_*
 }
 
-// Comprobar si la tabla `operaciones` y `transferencias_bancarias` ya existen
-$stCheck = $pdo->query("SHOW TABLES LIKE 'transferencias_bancarias'");
-$yaInicializada = $stCheck->fetchColumn() !== false;
+// Comprobar si las tablas principales ya existen
+$stRoles = $pdo->query("SHOW TABLES LIKE 'roles'");
+$stTransf = $pdo->query("SHOW TABLES LIKE 'transferencias_bancarias'");
+$yaInicializada = ($stRoles->fetchColumn() !== false) && ($stTransf->fetchColumn() !== false);
 
 if (!$yaInicializada) {
     $sqlPath = RAIZ_DIR . '/database/estructura_final.sql';
     if (is_file($sqlPath)) {
         $sql = (string) file_get_contents($sqlPath);
-        // Separar sentencias por punto y coma al final de línea
-        $sentencias = preg_split('/;\s*(\r?\n|$)/', $sql) ?: [];
+        // Quitar comentarios de línea (-- ...) antes de separar por punto y coma
+        $sqlSinComentarios = preg_replace('/^\s*--.*$/m', '', $sql) ?? $sql;
+        $sentencias = preg_split('/;\s*(\r?\n|$)/', $sqlSinComentarios) ?: [];
+        $ejecutadas = 0;
         foreach ($sentencias as $stmt) {
             $limpia = trim($stmt);
-            if ($limpia === '' || str_starts_with($limpia, '--')) {
+            if ($limpia === '') {
                 continue;
             }
             $pdo->exec($limpia);
+            $ejecutadas++;
         }
-        echo "[Railway DB] Estructura inicial aplicada desde database/estructura_final.sql.\n";
+        echo "[Railway DB] Estructura inicial aplicada desde database/estructura_final.sql ({$ejecutadas} sentencias).\n";
     }
 }
 
