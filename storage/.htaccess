@@ -1,0 +1,9 @@
+# Bloquear acceso web directo a comprobantes de transferencia;
+# solo se sirven mediante TransferenciaController::comprobante con validación de sesión y permisos.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

@@ -1,0 +1,7 @@
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(app|config|database|respaldo|tests)(/|$) - [F,L]
+</IfModule>

@@ -1,0 +1,20 @@
+# Entorno y archivos locales
+.env
+.env.*
+*.log
+
+# Respaldos locales y documentos de evidencia pesados
+respaldo/
+*.docx
+public/evidencias_capturas/
+public/tickets_ejemplo/
+
+# Comprobantes subidos en pruebas (conservar la carpeta y .htaccess)
+storage/comprobantes_transferencia/*
+!storage/comprobantes_transferencia/.gitkeep
+
+# Sistema operativo e IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
